@@ -2,7 +2,7 @@
   "use strict";
   var ENDPOINT = "https://imnotsure.xyz/api/feedback";
 
-  // Build the 1–5 + "trifft nicht zu" scales
+  // Build the 1 to 5 + "trifft nicht zu" scales
   document.querySelectorAll(".q").forEach(function (fs) {
     var q = fs.getAttribute("data-q");
     var html = '<div class="scale" role="radiogroup">';

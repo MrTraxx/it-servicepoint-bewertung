@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bewertungen · IT-Servicepoint</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .login { max-width: 360px; margin: 10vh auto; }
+  .login .card { padding: 24px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin: 22px 0; }
+  .stats div { background: #fff; padding: 14px; text-align: center; }
+  .stats span { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .stats b { font-size: 1.6rem; }
+  .fb { list-style: none; padding: 0; margin: 0; }
+  .fb li { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .fb .top { display: flex; align-items: baseline; gap: 10px; }
+  .fb .top b { font-size: 1.02rem; }
+  .fb .top time { color: var(--muted); font-size: .82rem; }
+  .fb .top button { margin-left: auto; border: 0; background: none; color: var(--danger); font: 600 .82rem system-ui; cursor: pointer; }
+  .fb .rates { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  .fb p.c { margin: 8px 0 0; white-space: pre-wrap; }
+  .toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .toolbar .spacer { flex: 1; }
+  .toolbar button { border: 1.5px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; font: 600 .85rem system-ui; cursor: pointer; }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="login" id="login">
+    <header style="padding:0 0 10px"><p class="kicker">Computacenter · IT-Servicepoint</p><h1 style="font-size:1.5rem">Bewertungen</h1></header>
+    <form class="card" id="lf">
+      <div class="field"><label for="pw">Passwort</label><input type="password" id="pw" autocomplete="current-password"></div>
+      <p class="err" id="lerr" hidden></p>
+      <button class="primary" type="submit">Anmelden</button>
+    </form>
+  </div>
+
+  <div id="dash" hidden>
+    <header style="padding:28px 0 0"><p class="kicker">Computacenter · IT-Servicepoint</p><h1 style="font-size:1.6rem;margin:0">Bewertungen</h1></header>
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <span id="count"></span><span class="spacer"></span>
+      <button type="button" id="reload">Aktualisieren</button>
+      <button type="button" id="logout">Abmelden</button>
+    </div>
+    <ul class="fb" id="list"></ul>
+  </div>
+</main>
+<script src="admin.js"></script>
+</body>
+</html>
