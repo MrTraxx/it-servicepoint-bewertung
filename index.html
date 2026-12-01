@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewerte unseren IT-Servicepoint</title>
+<meta name="description" content="Bewertung IT-Servicepoint">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">IT-Servicepoint</p>
+    <h1>Ihre Bewertung</h1>
+    <p class="lead">Drei Fragen. Name optional.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <form id="f" novalidate>
+    <fieldset class="q" data-q="overall">
+      <legend>Zufriedenheit insgesamt</legend>
+    </fieldset>
+    <fieldset class="q" data-q="friendliness">
+      <legend>Freundlichkeit</legend>
+    </fieldset>
+    <fieldset class="q" data-q="solution">
+      <legend>Problemlösung</legend>
+    </fieldset>
+
+    <div class="field">
+      <label for="comment">Anmerkungen <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="comment" maxlength="1000"></textarea>
+      <small>Bitte keine persönlichen Daten angeben.</small>
+    </div>
+    <div class="field">
+      <label for="name">Name <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <input type="text" id="name" maxlength="60" autocomplete="off">
+    </div>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <label class="consent"><input type="checkbox" id="consent">
+      <span>Ich willige in die Speicherung meiner Angaben für max. 12 Monate ein. Widerruf jederzeit möglich. <a href="datenschutz.html">Datenschutz</a></span></label>
+
+    <p class="err" id="err" hidden></p>
+    <button class="primary" type="submit" id="send">Absenden</button>
+  </form>
+
+  <div class="card thanks" id="thanks" hidden>
+    <div class="ok">✓</div>
+    <h2 style="margin:0 0 6px">Vielen Dank.</h2>
+    <p class="lead">Ihre Bewertung wurde übermittelt.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+    <span class="spacer"></span>
+    <button type="button" onclick="location.href='flyer.html'">QR-Code drucken</button>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
