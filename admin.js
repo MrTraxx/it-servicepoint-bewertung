@@ -51,17 +51,32 @@
   function load() {
     return call().then(function (r) {
       if (r.j && r.j.ok) { show(true); render(r.j.entries); return true; }
-      if (r.status === 401) { setPw(""); }
+      if (r.status === 429) { $("lerr").hidden = false; $("lerr").textContent = "Zu viele Versuche. Bitte spaeter erneut."; }
+      if (r.status === 401 || r.status === 429) { setPw(""); }
       return false;
     });
   }
 
+  // Multi-step knock: the full secret is a sequence submitted one part at a time.
+  // The page never says how many parts or what they are; the server checks the joined value.
+  var knock = [];
   $("lf").addEventListener("submit", function (e) {
     e.preventDefault();
     $("lerr").hidden = true;
-    setPw($("pw").value);
+    var step = $("pw").value.trim().toLowerCase();
+    $("pw").value = "";
+    $("pw").focus();
+    if (!step) return;
+    knock.push(step);
+    setPw(knock.join("/"));
     load().then(function (ok) {
-      if (!ok) { $("lerr").hidden = false; $("lerr").textContent = "Falsches Passwort oder zu viele Versuche."; }
+      if (ok) { knock = []; return; }
+      if (knock.length >= 6) {
+        knock = [];
+        $("lerr").hidden = false;
+        $("lerr").textContent = "Zugang verweigert.";
+      }
+      // otherwise: silent, waiting for the next part
     }).catch(function () { $("lerr").hidden = false; $("lerr").textContent = "Keine Verbindung."; });
   });
   $("reload").addEventListener("click", function () { load(); });
